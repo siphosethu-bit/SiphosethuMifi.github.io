@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Siphosethu Mifi • AI & Cloud Engineer</title>
+  <meta name="description" content="Siphosethu Mifi – BSc Hons Computer Science (AI). AWS SDE Intern (EC2 CMDB). Building intelligent, cloud-native systems." />
+  <meta property="og:title" content="Siphosethu Mifi • AI & Cloud Engineer" />
+  <meta property="og:description" content="BSc Hons Computer Science (AI). AWS SDE Intern (EC2 CMDB). Building intelligent, cloud-native systems." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1220; --panel:#0e1628; --soft:#121c33; --muted:#8aa2c4;
+      --text:#e6f1ff; --brand:#4ad1ff; --brand2:#8b5cf6; --accent:#22d3ee; --lime:#a3e635;
+      --ring: 0 0 0 2px color-mix(in srgb, var(--brand) 30%, transparent);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--text); background:var(--bg); font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      line-height:1.6; overflow-x:hidden;
+    }
+    a{color:var(--brand); text-decoration:none}
+    a:hover{color:var(--accent)}
+
+    /* ===== Techy animated background ===== */
+    .bg-wrap{position:fixed; inset:0; z-index:-2; overflow:hidden;}
+    .mesh{position:absolute; inset:-10%; filter:contrast(130%) saturate(130%) blur(40px); opacity:.45; background:
+      radial-gradient(60vmax 60vmax at 20% 20%, #134e4a 0%, transparent 60%),
+      radial-gradient(60vmax 60vmax at 80% 10%, #1d4ed8 0%, transparent 60%),
+      radial-gradient(50vmax 50vmax at 35% 80%, #0ea5e9 0%, transparent 60%),
+      radial-gradient(40vmax 40vmax at 85% 75%, #8b5cf6 0%, transparent 60%);
+      animation: float 18s ease-in-out infinite alternate;
+    }
+    @keyframes float{to{transform:translate3d(0,-3%,0) scale(1.05)}}
+
+    /* Subtle moving grid */
+    .grid{position:absolute; inset:0; background:
+      linear-gradient(transparent 0 23px, rgba(255,255,255,.04) 24px),
+      linear-gradient(90deg, transparent 0 23px, rgba(255,255,255,.04) 24px);
+      background-size:24px 24px; mask-image:radial-gradient(80% 60% at 50% 40%, #000 70%, transparent 100%);
+      transform: perspective(800px) rotateX(35deg) translateY(-10%);
+      animation: gridshift 20s linear infinite;
+    }
+    @keyframes gridshift{to{background-position:0 24px, 24px 0}}
+
+    /* Stars/particles canvas on top */
+    canvas#fx{position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.55}
+
+    /* ===== Layout ===== */
+    header{position:sticky; top:0; backdrop-filter:saturate(160%) blur(10px); background:linear-gradient(180deg, rgba(13,19,35,.8), transparent); z-index:20;}
+    .nav{max-width:1100px; margin:auto; display:flex; align-items:center; gap:16px; padding:14px 20px}
+    .logo{font-family:"Fira Code", monospace; font-weight:700; letter-spacing:.5px}
+    .logo .cube{display:inline-grid; place-items:center; width:24px; height:24px; border-radius:6px; background:linear-gradient(135deg, var(--brand), var(--brand2)); margin-right:8px; box-shadow:0 0 24px color-mix(in srgb, var(--brand) 40%, transparent)}
+    nav a{opacity:.9; padding:6px 10px; border-radius:10px}
+    nav a.active, nav a:hover{background:color-mix(in srgb, var(--brand) 16%, transparent); box-shadow:var(--ring)}
+    .cta{margin-left:auto; display:flex; gap:10px}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:10px 14px; border-radius:12px; background:linear-gradient(180deg, #11182b, #0a1224); border:1px solid #1e2a44; color:var(--text)}
+    .btn:hover{border-color:color-mix(in srgb, var(--brand) 50%, #1e2a44)}
+    .btn.primary{background:linear-gradient(135deg, color-mix(in srgb, var(--brand) 30%, #0a1224), color-mix(in srgb, var(--brand2) 20%, #0a1224)); border-color:color-mix(in srgb, var(--brand) 50%, #1e2a44)}
+
+    main{max-width:1100px; margin:0 auto; padding:24px}
+    section{padding:64px 0}
+    h1,h2,h3{line-height:1.2}
+
+    .hero{display:grid; grid-template-columns:1.2fr .8fr; gap:24px; align-items:center}
+    @media (max-width:920px){.hero{grid-template-columns:1fr;}}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); border-radius:18px; padding:22px; box-shadow:0 10px 40px rgba(0,0,0,.35)}
+
+    .tag{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.03); font-size:.9rem}
+    .muted{color:var(--muted)}
+
+    /* Glitch title */
+    .glitch{font-size:clamp(28px, 4vw, 46px); font-weight:900; letter-spacing:.5px; position:relative; display:inline-block}
+    .glitch::before,.glitch::after{content:attr(data-text); position:absolute; inset:0; mix-blend-mode:screen}
+    .glitch::before{transform:translate(1px,0); color:#8b5cf6; clip-path:inset(0 0 50% 0)}
+    .glitch::after{transform:translate(-1px,0); color:#22d3ee; clip-path:inset(50% 0 0 0)}
+
+    .avatar{
+      width:180px; aspect-ratio:1/1; border-radius:24px;
+      background:conic-gradient(from 0deg, var(--brand), var(--brand2), var(--accent), var(--brand));
+      padding:3px; box-shadow:0 0 40px rgba(72,209,255,.35);
+    }
+    .avatar .frame{height:100%; border-radius:22px; overflow:hidden; background:radial-gradient(80% 80% at 50% 20%, #0e172a 0, #0a1224 60%, #0a0f1f 100%); display:grid; place-items:center;}
+    .avatar img{width:100%; height:100%; object-fit:cover; display:block; border-radius:22px;}
+
+    .stack{display:flex; flex-wrap:wrap; gap:10px}
+
+    .split{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+    @media (max-width:820px){.split{grid-template-columns:1fr}}
+
+    .timeline{position:relative; padding-left:18px}
+    .timeline::before{content:""; position:absolute; top:6px; bottom:6px; left:8px; width:2px; background:linear-gradient(var(--brand), transparent)}
+    .timecard{position:relative; margin:0 0 16px 0}
+    .timecard::before{content:""; position:absolute; left:-2px; top:8px; width:10px; height:10px; background:var(--brand); border-radius:999px; box-shadow:0 0 14px var(--brand)}
+
+    .skill{display:grid; gap:8px}
+    .bar{height:10px; background:#0c152a; border-radius:999px; overflow:hidden; border:1px solid #1e2a44}
+    .fill{height:100%; width:0; background:linear-gradient(90deg, var(--brand), var(--brand2)); box-shadow:0 0 20px color-mix(in srgb, var(--brand) 50%, transparent); transition:width 1.2s ease}
+
+    .cards{display:grid; grid-template-columns:repeat(12,1fr); gap:16px}
+    .cards > article{grid-column:span 4;}
+    @media (max-width:1000px){.cards>article{grid-column:span 6}}
+    @media (max-width:700px){.cards>article{grid-column:span 12}}
+
+    .chip{padding:6px 10px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); font-size:.85rem}
+
+    .kbd{font-family:"Fira Code", monospace; font-size:.85rem; background:#0e1831; border:1px solid #243350; padding:2px 6px; border-radius:6px}
+
+    footer{padding:60px 22px; border-top:1px solid rgba(255,255,255,.08); background:radial-gradient(80% 120% at center, rgba(24,33,58,.8), rgba(8,12,24,.8))}
+    .footgrid{max-width:1100px; margin:0 auto; display:grid; grid-template-columns:2fr 1fr; gap:18px}
+    @media (max-width:820px){.footgrid{grid-template-columns:1fr}}
+
+    .notice{font-size:.9rem; color:var(--muted)}
+
+    /* Contact form */
+    form{display:grid; gap:12px}
+    input,textarea{width:100%; padding:12px 14px; color:var(--text); background:#0e1831; border:1px solid #273759; border-radius:10px; outline:none}
+    input:focus,textarea:focus{border-color:var(--brand); box-shadow:var(--ring)}
+    textarea{min-height:120px; resize:vertical}
+
+    /* Reveal on scroll */
+    .reveal{opacity:0; transform:translateY(16px); transition:all .7s ease}
+    .reveal.show{opacity:1; transform:none}
+
+    /* Small helpers */
+    .caps{letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:#9ec7ff}
+    .sep{height:1px; background:linear-gradient(90deg, rgba(255,255,255,.1), transparent)}
+
+    /* Project thumbs */
+    .thumb{position:relative; border-radius:14px; overflow:hidden; aspect-ratio:16/9; background:#0d1430; border:1px solid rgba(255,255,255,.08)}
+    .thumb img{width:100%; height:100%; object-fit:cover; display:block; opacity:.95}
+    .thumb .play{position:absolute; inset:auto auto 10px 10px; padding:6px 10px; border-radius:999px; background:rgba(0,0,0,.45); border:1px solid rgba(255,255,255,.25); font-size:.85rem}
+  </style>
+</head>
+<body>
+  <!-- Animated background layers -->
+  <div class="bg-wrap">
+    <div class="mesh" aria-hidden="true"></div>
+    <div class="grid" aria-hidden="true"></div>
+  </div>
+  <canvas id="fx"></canvas>
+
+  <header>
+    <div class="nav">
+      <div class="logo"></span> <span class="muted"></span> <strong>Siphosethu&nbsp;Mifi</strong></div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Research</a>
+        <a href="#education">Education</a>
+        <a href="#awards">Awards</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="cta">
+        <a class="btn" href="https://www.linkedin.com/in/siphosethu-mifi-bb8350213" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn primary" href="cv.pdf" download>Download CV</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="card reveal">
+        <div class="tag">BSc Hons Computer Science (AI) • University of Johannesburg</div>
+        <h1 class="glitch" data-text="AI & Cloud Engineer">AI & Cloud Engineer</h1>
+        <p class="muted" style="max-width:62ch">
+          I’m Siphosethu Mifi an enthusiastic, results driven engineer specializing in <strong>Artificial Intelligence</strong> and <strong>cloud native development</strong>. I’ve built internal tools at <strong>AWS (EC2 CMDB)</strong>, tutored mathematics at UJ, and I’m currently researching evolutionary feature selection for computer vision.
+        </p>
+        <div class="stack" style="margin:12px 0 6px">
+          <span class="chip">Python</span><span class="chip">Java</span><span class="chip">C++</span>
+          <span class="chip">TensorFlow</span><span class="chip">OpenCV</span><span class="chip">AWS</span><span class="chip">GitHub</span>
+        </div>
+        <div style="display:flex; gap:10px; margin-top:10px">
+          <a class="btn primary" href="#contact">Hire me</a>
+          <a class="btn" href="#projects">See research</a>
+        </div>
+      </div>
+
+      <!-- RIGHT: avatar + contact -->
+      <div class="reveal" style="justify-self:center">
+        <div class="avatar card" aria-hidden="true">
+          <div class="frame">
+            <img src="thumbnail_IMG_8606.jpg" alt="Portrait of Siphosethu Mifi" loading="lazy" decoding="async" />
+          </div>
+        </div>
+        <div class="card" style="margin-top:14px; text-align:center">
+          <div class="caps">Contact</div>
+          <div style="margin-top:6px">
+            <a href="tel:+27624928138">+27 62 492 8138</a>
+            <span class="muted"> • </span>
+            <a href="mailto:mifisiphosethu@gmail.com">mifisiphosethu@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="split reveal">
+        <article class="card">
+          <h2>About</h2>
+          <p>
+            I combine <strong>mathematics</strong>, <strong>AI</strong>, and <strong>cloud engineering</strong> to build intelligent systems that solve real-world problems. I value clear communication, analytical rigor, and human-centered design. I enjoy mentoring, teaching, and turning complex ideas into practical software.
+          </p>
+          <div class="sep" style="margin:12px 0"></div>
+          <div class="stack">
+            <span class="tag">Machine Learning</span><span class="tag">Computer Vision</span><span class="tag">Backend Systems</span><span class="tag">Agile & Code Review</span>
+          </div>
+        </article>
+        <aside class="card">
+          <h3>At a glance</h3>
+          <ul class="muted" style="margin:0; padding-left:18px">
+            <li>AWS SDE Intern (EC2 CMDB): automated internal infrastructure workflows.</li>
+            <li>Mathematics Tutor at UJ: simplified complex topics for first-year students.</li>
+            <li>Research: evolutionary feature selection for object detection.</li>
+            <li>Clear communicator – presentations, mentoring, and collaborative engineering.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <h2 class="reveal">Experience</h2>
+      <div class="timeline reveal">
+        <article class="timecard card">
+          <div class="caps">2024 – 2025</div>
+          <h3>Software Development Engineer Intern [Amazon Web Services (AWS)]</h3>
+          <p class="muted">EC2 Core Cloud Management Database (CMDB)</p>
+          <ul style="margin:0; padding-left:18px">
+            <li>Built an internal tool automating infrastructure tasks using AWS services.</li>
+            <li>Owned design → implementation → testing → deployment.</li>
+            <li>Collaborated in a cloud-native, distributed systems environment.</li>
+          </ul>
+        </article>
+        <article class="timecard card">
+          <div class="caps">2024</div>
+          <h3>Mathematics Tutor [University of Johannesburg]</h3>
+          <ul style="margin:0; padding-left:18px">
+            <li>Tutored Calculus, Linear Algebra, and Statistics.</li>
+            <li>Led one-on-ones and group workshops; crafted intuitive explanations.</li>
+          </ul>
+        </article>
+        <article class="timecard card">
+          <div class="caps">2021</div>
+          <h3>Mathematics Coach [Numeric]</h3>
+          <ul style="margin:0; padding-left:18px">
+            <li>Delivered interactive lessons for Grades 7–10; certified on the Coach Programme.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2 class="reveal">Skills</h2>
+      <div class="split reveal">
+        <article class="card">
+          <h3>Programming</h3>
+          <div class="skill"><label>Python</label><div class="bar"><div class="fill" data-val="96"></div></div></div>
+          <div class="skill"><label>Java</label><div class="bar"><div class="fill" data-val="96"></div></div></div>
+          <div class="skill"><label>C++</label><div class="bar"><div class="fill" data-val="89"></div></div></div>
+          <div class="skill"><label>R</label><div class="bar"><div class="fill" data-val="90"></div></div></div>
+          <div class="skill"><label>HTML</label><div class="bar"><div class="fill" data-val="73"></div></div></div>
+        </article>
+        <article class="card">
+          <h3>AI & Mathematics</h3>
+          <div class="skill"><label>Machine Learning</label><div class="bar"><div class="fill" data-val="69"></div></div></div>
+          <div class="skill"><label>Optimization</label><div class="bar"><div class="fill" data-val="64"></div></div></div>
+          <div class="skill"><label>Probability Theory</label><div class="bar"><div class="fill" data-val="79"></div></div></div>
+          <div class="skill"><label>Statistical Inference</label><div class="bar"><div class="fill" data-val="81"></div></div></div>
+        </article>
+      </div>
+      <div class="split reveal">
+        <article class="card">
+          <h3>Cloud & Dev</h3>
+          <div class="skill"><label>AWS</label><div class="bar"><div class="fill" data-val="79"></div></div></div>
+          <div class="skill"><label>CI/CD</label><div class="bar"><div class="fill" data-val="73"></div></div></div>
+          <div class="skill"><label>GitHub</label><div class="bar"><div class="fill" data-val="75"></div></div></div>
+        </article>
+        <article class="card">
+          <h3>Data Structures & Algorithms</h3>
+          <div class="skill"><label>Trees</label><div class="bar"><div class="fill" data-val="89"></div></div></div>
+          <div class="skill"><label>Sorting</label><div class="bar"><div class="fill" data-val="86"></div></div></div>
+          <div class="skill"><label>Searching</label><div class="bar"><div class="fill" data-val="79"></div></div></div>
+          <div class="skill"><label>Recursion</label><div class="bar"><div class="fill" data-val="86"></div></div></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- RESEARCH / PROJECTS -->
+    <section id="projects">
+      <h2 class="reveal">Research</h2>
+      <div class="cards">
+
+        <!-- Project 1: Secure File Sharing System -->
+        <article class="card reveal">
+          <div class="caps">Secure File Sharing System</div>
+          <h3>Linux Client–Server File Sharing (RBAC, Nginx, SFTP/Samba)</h3>
+          <div class="thumb" style="margin:10px 0 12px">
+            <!-- If you want a custom image later, replace the placeholder below -->
+            <img alt="Secure File Sharing System demo thumbnail" src="https://img.youtube.com/vi/dcufYKn4/hqdefault.jpg" onerror="this.style.opacity=.2">
+            <a class="play" href="https://lnkd.in/dcufYKn4" target="_blank" rel="noopener">Watch Demo</a>
+          </div>
+          <p class="muted">
+            Designed and implemented a secure, lightweight file-sharing system for controlled networks.
+            Multi-user web UI with simulated RBAC, PHP backend, and centralized logging.
+          </p>
+          <ul style="margin:8px 0 10px; padding-left:18px">
+            <li>Ubuntu VMs (VirtualBox) with NAT + Host-Only networking.</li>
+            <li>Nginx front-end, PHP scripts for upload/list/download with permissions.</li>
+            <li>Encrypted transfer via SFTP; cross-host access via Samba.</li>
+          </ul>
+          <div class="stack">
+            <span class="chip">Linux</span><span class="chip">Nginx</span><span class="chip">PHP</span>
+            <span class="chip">Bash</span><span class="chip">SFTP</span><span class="chip">Samba</span>
+            <span class="chip">HTML/CSS/JS</span>
+          </div>
+          <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap">
+            <a class="btn primary" href="https://lnkd.in/dcufYKn4" target="_blank" rel="noopener">Watch Demo</a>
+          </div>
+        </article>
+
+        <!-- Project 2: Blockchain + Logistics -->
+        <article class="card reveal">
+          <div class="caps">Blockchain & Logistics</div>
+          <h3>JavaFX Delivery System with On-Chain Orders</h3>
+          <div class="thumb" style="margin:10px 0 12px">
+            <img alt="Blockchain logistics project thumbnail" src="https://img.youtube.com/vi/F8vT2Y0cnm4/hqdefault.jpg" onerror="this.style.opacity=.2">
+            <a class="play" href="https://youtu.be/F8vT2Y0cnm4" target="_blank" rel="noopener">Watch Demo</a>
+          </div>
+          <p class="muted">
+            Built a delivery platform where each order is a block with PoW and tamper-evident history.
+            Three roles (Customer, Driver, Admin) with Google Maps routing for drivers.
+          </p>
+          <ul style="margin:8px 0 10px; padding-left:18px">
+            <li>Custom blockchain (hash, nonce, timestamp) for auditability.</li>
+            <li>GUI in JavaFX; file-based persistence; admin blockchain explorer.</li>
+            <li>Final grade: 99%.</li>
+          </ul>
+          <div class="stack">
+            <span class="chip">Java</span><span class="chip">JavaFX</span><span class="chip">Google Maps API</span>
+            <span class="chip">Blockchain</span>
+          </div>
+          <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap">
+            <a class="btn primary" href="https://youtu.be/F8vT2Y0cnm4" target="_blank" rel="noopener">Watch Demo</a>
+          </div>
+        </article>
+
+        <!-- Project 3: Diving Stunt Detection -->
+        <article class="card reveal">
+          <div class="caps">AI in Sports Analytics</div>
+          <h3>Diving Stunt Detection & Scoring (YOLO-Pose + MobileNetV2)</h3>
+          <div class="thumb" style="margin:10px 0 12px">
+            <img alt="Diving stunt detection thumbnail" src="https://img.youtube.com/vi/CESPac16lE4/hqdefault.jpg" onerror="this.style.opacity=.2">
+            <a class="play" href="https://youtu.be/CESPac16lE4" target="_blank" rel="noopener">Watch Demo</a>
+          </div>
+          <p class="muted">
+            Real-time system detecting stunts (tuck, twist, armstand) and scoring dives with pose overlays.
+            GUI built in Tkinter; 91.1% validation accuracy with interpretable feedback.
+          </p>
+          <ul style="margin:8px 0 10px; padding-left:18px">
+            <li>YOLOv11x-Pose for keypoints; MobileNetV2 classifier.</li>
+            <li>OpenCV video handling; FineDiving dataset; real-time overlays.</li>
+            <li>Planned: pose-angle rules & athlete history dashboard.</li>
+          </ul>
+          <div class="stack">
+            <span class="chip">TensorFlow/Keras</span><span class="chip">PyTorch</span>
+            <span class="chip">YOLOv11-Pose</span><span class="chip">OpenCV</span><span class="chip">Tkinter</span>
+          </div>
+          <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap">
+            <a class="btn primary" href="https://youtu.be/CESPac16lE4" target="_blank" rel="noopener">Watch Demo</a>
+          </div>
+        </article>
+
+        <!-- Existing research card (kept) -->
+        <article class="card reveal">
+          <div class="caps">2025 – Current</div>
+          <h3>Optimizing Feature Extraction in Object Detection using Genetic Algorithms</h3>
+          <p class="muted">Combining evolutionary computing with AI to improve recognition accuracy and efficiency.</p>
+          <div class="stack">
+            <span class="chip">Python</span><span class="chip">OpenCV</span><span class="chip">YOLO</span>
+            <span class="chip">Scikit-learn</span><span class="chip">TensorFlow</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- EDUCATION & AWARDS -->
+    <section id="education">
+      <h2 class="reveal">Education</h2>
+      <div class="split reveal">
+        <article class="card">
+          <h3>University of Johannesburg</h3>
+          <p class="muted">BSc Mathematics & Computer Science (2021–2024)</p>
+          <ul>
+            <li>Golden Key International Honours Society</li>
+            <li>UJ Jenius / Genius Academic Achievement Awards</li>
+          </ul>
+          <div class="sep" style="margin:10px 0"></div>
+          <p class="muted">BSc Hons Computer Science (AI) — 2025–Current</p>
+        </article>
+        <article class="card">
+          <h3>Tetelo Secondary School</h3>
+          <p class="muted">National Senior Certificate (Matric, 2016–2020)</p>
+          <ul><li>2nd Top Achiever in Matric</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="awards">
+      <h2 class="reveal">Awards</h2>
+      <div class="cards">
+        <article class="card reveal"><h3>UJ Jenius Award</h3><p class="muted">Academic excellence (June 2021)</p></article>
+        <article class="card reveal"><h3>Golden Key International Honours Society</h3><p class="muted">Top 15% in Faculty of Science (Feb 2023)</p></article>
+        <article class="card reveal"><h3>Top Achiever Bursary Award</h3><p class="muted">Postgraduate bursary for high-performing students (Feb 2025)</p></article>
+      </div>
+    </section>
+
+    <!-- LANGUAGES & REFERENCES (collapsible) -->
+    <section id="extras">
+      <div class="split reveal">
+        <details class="card">
+          <summary><strong>Languages</strong></summary>
+          <div style="margin-top:10px" class="stack">
+            <span class="chip">Sesotho</span><span class="chip">English</span><span class="chip">IsiZulu</span><span class="chip">Xhosa</span><span class="chip">Xitsonga</span>
+          </div>
+        </details>
+        <details class="card">
+          <summary><strong>References</strong> (tap to show)</summary>
+          <ul class="muted" style="margin-top:10px">
+            <li>Werner Olivier — Software Engineering Manager, AWS • <a href="mailto:wernerol@amazon.com">wernerol@amazon.com</a></li>
+            <li style="margin-top:8px">Ms. Lorrain Pitsi — Mathematics Faculty, University of Johannesburg • <a href="mailto:lpitsi@uj.ac.za">lpitsi@uj.ac.za</a> • +27 (0) 11 559 4281</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="split">
+        <article class="card reveal">
+          <h2>Contact</h2>
+          <p class="muted">Want to collaborate or chat about AI, cloud, or computer vision? Send a message below or email me directly.</p>
+          <form action="mailto:mifisiphosethu@gmail.com" method="post" enctype="text/plain">
+            <input name="name" placeholder="Your name" required />
+            <input name="email" type="email" placeholder="Your email" required />
+            <textarea name="message" placeholder="Your message" required></textarea>
+            <button class="btn primary" type="submit">Send</button>
+          </form>
+          <p class="notice">This form uses <span class="kbd">mailto:</span>. You can also email me at <a href="mailto:mifisiphosethu@gmail.com">mifisiphosethu@gmail.com</a>.</p>
+        </article>
+        <aside class="card reveal">
+          <h3>Links</h3>
+          <ul class="muted" style="margin:0; padding-left:18px">
+            <li><a href="https://www.linkedin.com/in/siphosethu-mifi-bb8350213" target="_blank" rel="noopener">LinkedIn profile</a></li>
+            <li><a href="#" onclick="alert('Add your GitHub URL in the code.'); return false;">GitHub</a></li>
+            <li><a href="#" onclick="alert('Add your Kaggle or portfolio links.'); return false;">Kaggle / Portfolio</a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footgrid">
+      <div>
+        <div class="logo"></span> <strong>Siphosethu&nbsp;Mifi</strong></div>
+        <p class="notice">© <span id="y"></span> • Built with semantic HTML, modern CSS, and a sprinkle of vanilla JS. Deployed anywhere as a static site.</p>
+      </div>
+      <div>
+        <div class="notice">Tip: rename your PDF to <span class="kbd">cv.pdf</span> and place it next to this file so the “Download CV” button works.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Active link on scroll
+    const links = [...document.querySelectorAll('header nav a')];
+    const sections = links.map(a => document.querySelector(a.getAttribute('href')));
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if(e.isIntersecting){
+          links.forEach(l=>l.classList.remove('active'));
+          const idx = sections.indexOf(e.target);
+          if(idx>-1) links[idx].classList.add('active');
+        }
+      })
+    }, {rootMargin: "-40% 0px -55% 0px", threshold: .1});
+    sections.forEach(s => s && obs.observe(s));
+
+    // Reveal on scroll
+    const rev = document.querySelectorAll('.reveal');
+    const rObs = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('show')), {threshold:.15});
+    rev.forEach(el => rObs.observe(el));
+
+    // Animate skill bars when visible
+    const bars = document.querySelectorAll('.fill');
+    const bObs = new IntersectionObserver(es => es.forEach(e => {
+      if(e.isIntersecting){
+        const v = e.target.getAttribute('data-val');
+        e.target.style.width = v + '%';
+        bObs.unobserve(e.target);
+      }
+    }), {threshold:.6});
+    bars.forEach(b => bObs.observe(b));
+
+    // Simple particles/constellation effect
+    const c = document.getElementById('fx');
+    const ctx = c.getContext('2d');
+    let w, h; let pts=[];
+    function size(){ w = c.width = innerWidth; h = c.height = innerHeight; }
+    size(); addEventListener('resize', size);
+    function init(){
+      pts = Array.from({length: Math.min(140, Math.floor((w*h)/12000))}, () => ({
+        x: Math.random()*w, y: Math.random()*h,
+        vx: (Math.random()-.5)*.6, vy: (Math.random()-.5)*.6
+      }));
+    }
+    init();
+    function tick(){
+      ctx.clearRect(0,0,w,h);
+      ctx.fillStyle = 'rgba(180,220,255,.7)';
+      for(const p of pts){
+        p.x += p.vx; p.y += p.vy;
+        if(p.x<0||p.x>w) p.vx*=-1; if(p.y<0||p.y>h) p.vy*=-1;
+        ctx.fillRect(p.x, p.y, 2, 2);
+      }
+      ctx.strokeStyle = 'rgba(120,200,255,.08)';
+      for(let i=0;i<pts.length;i++){
+        for(let j=i+1;j<pts.length;j++){
+          const a=pts[i], b=pts[j];
+          const dx=a.x-b.x, dy=a.y-b.y, d=Math.hypot(dx,dy);
+          if(d<100){
+            ctx.globalAlpha = 1 - d/100;
+            ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+          }
+        }
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(tick);
+    }
+    tick();
+  </script>
+</body>
+</html>
